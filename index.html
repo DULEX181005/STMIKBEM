@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEM Universitas Sinergi - Kabinet Sinergi Aksaranta</title>
+    <!-- Google Fonts untuk Tipografi Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary: #0b132b;      /* Deep Midnight Navy */
+            --primary-light: #1c2541;/* Slate Navy */
+            --accent: #10b981;       /* Emerald Teal */
+            --accent-gold: #fbbf24;  /* Amber Gold */
+            --text-dark: #0f172a;    /* Dark Charcoal */
+            --text-muted: #64748b;   /* Cool Grey */
+            --bg-light: #f8fafc;     /* Soft Blue-Grey */
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* --- 2. BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.25;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- 3. REUSABLE COMPONENTS --- */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 70px 0;
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--white);
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* --- 4. HEADER & NAVIGATION --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        .header.scrolled {
+            background-color: rgba(11, 19, 43, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+            box-shadow: var(--shadow-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            color: var(--white);
+        }
+
+        .logo i {
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--white);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-login-nav {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-login-nav:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary);
+            border-color: var(--accent-gold);
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1100;
+        }
+
+        .hamburger-box {
+            width: 24px;
+            height: 18px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .hamburger-inner {
+            display: block;
+            top: 50%;
+            margin-top: -1px;
+            width: 24px;
+            height: 2px;
+            background-color: var(--white);
+            position: absolute;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .hamburger-inner::before, .hamburger-inner::after {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--white);
+            position: absolute;
+            transition: var(--transition);
+        }
+
+        .hamburger-inner::before { top: -6px; }
+        .hamburger-inner::after { bottom: -6px; }
+
+        .hamburger.is-active .hamburger-inner {
+            background-color: transparent !important;
+        }
+        .hamburger.is-active .hamburger-inner::before {
+            transform: translateY(6px) rotate(45deg);
+        }
+        .hamburger.is-active .hamburger-inner::after {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        @media (max-width: 991px) {
+            .hamburger { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--primary);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 100px 40px 40px 40px;
+                gap: 24px;
+                box-shadow: var(--shadow-lg);
+                transition: var(--transition);
+                z-index: 1050;
+            }
+            .nav-menu.is-active { right: 0; }
+            .nav-link { font-size: 1.1rem; display: block; width: 100%; }
+        }
+
+        /* --- 5. HERO SECTION --- */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(11, 19, 43, 0.92) 0%, rgba(28, 37, 65, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--white), transparent);
+            z-index: 2;
+        }
+
+        .hero-content { max-width: 750px; position: relative; z-index: 5; }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 { font-size: 4rem; color: var(--white); line-height: 1.15; margin-bottom: 24px; }
+        .hero-content p { font-size: 1.25rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 40px; max-width: 600px; }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.1rem; }
+        }
+
+        /* --- 6. DYNAMIC BLOG/KEGIATAN SECTION --- */
+        .blog-section { background-color: var(--bg-light); }
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        @media (max-width: 991px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .blog-grid { grid-template-columns: 1fr; } }
+
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .blog-img { width: 100%; height: 200px; object-fit: cover; }
+        .blog-body { padding: 24px; }
+        .blog-meta { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; display: flex; gap: 12px; }
+        .blog-title { font-size: 1.25rem; margin-bottom: 12px; line-height: 1.4; }
+        .blog-text { font-size: 0.95rem; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .btn-delete-post {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+            z-index: 10;
+        }
+
+        /* --- 7. BOARD OF DIRECTORS STYLES --- */
+        .board-section { background-color: var(--white); }
+        .board-filter { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+        .filter-btn { background: none; border: 1px solid #e2e8f0; padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { background-color: var(--primary); border-color: var(--primary); color: var(--white); }
+        .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        @media (max-width: 991px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 576px) { .board-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; } }
+
+        .board-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .board-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .board-img { position: relative; aspect-ratio: 1/1; overflow: hidden; background-color: #f1f5f9; }
+        .board-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .board-card:hover .board-img img { transform: scale(1.08); }
+        .board-info { padding: 24px; text-align: center; }
+        .board-info h4 { font-size: 1.1rem; margin-bottom: 4px; }
+        .board-role { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .board-faculty { font-size: 0.85rem; color: var(--text-muted); }
+
+        .btn-edit-board {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--accent-gold);
+            color: var(--primary);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: none;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- 8. CMS ADMIN MODAL & PANELS --- */
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .admin-modal.open { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background-color: var(--white);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .admin-modal.open .modal-content { transform: scale(1); }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+
+        .admin-dashboard-panel {
+            background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .admin-dashboard-panel button {
+            background-color: var(--white);
+            color: #b91c1c;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        body.admin-mode .header { top: 45px; }
+
+        /* Sisa Template Styles */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        @media (max-width: 991px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+        .about-img-container { position: relative; }
+        .about-img-wrapper { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); position: relative; aspect-ratio: 4/3; }
+        .about-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .about-experience-badge { position: absolute; bottom: -20px; right: -20px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); padding: 24px; border-radius: 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 16px; max-width: 220px; }
+        .about-experience-badge span { font-size: 2.5rem; font-weight: 800; color: var(--accent-gold); line-height: 1; }
+        .about-experience-badge p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); font-weight: 600; }
+        @media (max-width: 576px) { .about-experience-badge { display: none; } }
+        .about-content h3 { font-size: 2rem; margin-bottom: 20px; }
+        .about-features { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .about-feature-item { display: flex; align-items: flex-start; gap: 12px; }
+        .about-feature-item i { color: var(--accent); font-size: 1.2rem; margin-top: 4px; }
+        .about-feature-item h4 { font-size: 1rem; margin-bottom: 4px; }
+        .about-feature-item p { font-size: 0.85rem; }
+        .vision-mission { background-color: var(--bg-light); }
+        .vm-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; }
+        @media (max-width: 991px) { .vm-grid { grid-template-columns: 1fr; } }
+        .vision-card { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); padding: 48px; border-radius: 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; justify-content: center; }
+        .vision-card i { font-size: 3rem; color: var(--accent-gold); margin-bottom: 24px; }
+        .vision-card h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 16px; }
+        .vision-card p { color: rgba(255, 255, 255, 0.85); font-size: 1.15rem; line-height: 1.6; }
+        .mission-list { display: flex; flex-direction: column; gap: 24px; }
+        .mission-item { background-color: var(--white); padding: 24px 32px; border-radius: 16px; box-shadow: var(--shadow-sm); border-left: 5px solid var(--accent); transition: var(--transition); }
+        .mission-item:hover { transform: translateX(8px); box-shadow: var(--shadow-md); }
+        .mission-number { display: inline-block; background-color: rgba(16, 185, 129, 0.1); color: var(--accent); padding: 4px 12px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; margin-bottom: 12px; }
+        .mission-item h4 { font-size: 1.15rem; margin-bottom: 8px; }
+        .mission-item p { font-size: 0.95rem; }
+        .contact-section { background-color: var(--bg-light); }
+        .contact-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; }
+        @media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; } }
+        .contact-info-card { background-color: var(--primary); color: var(--white); padding: 48px; border-radius: 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-info-card h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 12px; }
+        .contact-info-card p { color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+        .contact-details { display: flex; flex-direction: column; gap: 24px; }
+        .contact-detail-item { display: flex; align-items: flex-start; gap: 16px; }
+        .contact-detail-item i { font-size: 1.25rem; color: var(--accent-gold); margin-top: 4px; }
+        .contact-detail-item h4 { font-size: 1rem; color: var(--white); margin-bottom: 2px; }
+        .contact-detail-item p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); margin-bottom: 0; }
+        .contact-form { background-color: var(--white); padding: 48px; border-radius: 24px; box-shadow: var(--shadow-md); }
+        @media (max-width: 576px) { .contact-form { padding: 30px 20px; } }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;}
+        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+        .form-control { border: 1.5px solid #e2e8f0; padding: 12px 18px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; transition: var(--transition); }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .footer { background-color: #050a14; color: rgba(255, 255, 255, 0.6); padding: 30px 0; }
+        
+        /* Gaya Khusus Custom Input File */
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .file-input-label:hover {
+            background-color: #e2e8f0;
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+        .img-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+            border: 2px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP PANEL DASHBOARD ADMIN ================= -->
+    <div class="admin-dashboard-panel" id="admin-panel">
+        <span><i class="fa-solid fa-user-shield"></i> Mode Admin Aktif (Kabinet Sinergi)</span>
+        <button onclick="openModal('post-modal')"><i class="fa-solid fa-plus"></i> Post Kegiatan</button>
+        <button onclick="logoutAdmin()" style="background-color: transparent; color: white; border: 1px solid white;">Logout</button>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="logo">
+                <img src="/bem.png" alt="Logo BEM" style="width: 50px; height: 50px;">
+                <span>BEM STMIK Tidore Mandiri</span>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang Kami</a></li>
+                <li><a href="#vision" class="nav-link">Visi & Misi</a></li>
+                <li><a href="#kegiatan" class="nav-link">Kegiatan BEM</a></li>
+                <li><a href="#board" class="nav-link">Jajaran Pengurus</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+                <li><button class="btn-login-nav" onclick="openModal('login-modal')" id="login-nav-btn"><i class="fa-solid fa-lock"></i> Admin</button></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Menu navigasi">
+                <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag"><i class="fa-solid fa-star"></i> BEM STMIK Tidore Mandiri</div>
+                <h1 class="serif">Badan Eksekutif Mahasiswa</h1>
+                <p>Bersama menyuarakan inspirasi, memfasilitasi aspirasi, dan mengabdi untuk kemajuan civitas akademika Kampus STMIK Tidore Mandiri.</p>
+                <div class="hero-actions">
+                    <a href="#kegiatan" class="btn btn-primary">Lihat Kegiatan <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#board" class="btn btn-outline">Lihat Pengurus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-container">
+                    <div class="about-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Kolaborasi Mahasiswa">
+                    </div>
+                    <div class="about-experience-badge">
+                        <span>12</span>
+                        <p>Kementerian & Biro Aktif Bergerak</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h2 class="serif">Siapa Kami?</h2>
+                    <h3 style="font-weight: 500; font-size: 1.3rem; margin-bottom: 24px; color: var(--accent);">Rumah Kolaborasi Mahasiswa STMIK Tidore Mandiri</h3>
+                    <p>Badan Eksekutif Mahasiswa (BEM) merupakan representasi tertinggi organisasi eksekutif tingkat kampus. Melalui Kabinet Sinergi Aksaranta, kami berkomitmen menjadi katalisator pergerakan yang ramah teknologi, advokatif, dan berintegritas tinggi.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h4>Advokasi Responsif</h4>
+                                <p>Sistem pengaduan mahasiswa terintegrasi 24 jam.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h4>Pemberdayaan Kreatif</h4>
+                                <p>Inkubator bakat, seni, olahraga & penelitian.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= VISION & MISSION ================= -->
+    <section class="section-padding vision-mission" id="vision">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="serif">Arah & Komitmen</h2>
+                <p>Pijakan utama yang memandu seluruh gerak langkah kementerian demi mewujudkan visi besar bersama.</p>
+            </div>
+            <div class="vm-grid">
+                <div class="vision-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>Visi Utama</h3>
+                    <p class="serif">"Terwujudnya BEM STMIK Tidore Mandiri sebagai pilar transformasi kemahasiswaan yang berdaya guna, solutif, dan berdampak nyata bagi almamater serta masyarakat."</p>
+                </div>
+                <div class="mission-list">
+                    <div class="mission-item">
+                        <span class="mission-number">Misi 01</span>
+                        <h4>Digitalisasi & Transparansi Tata Kelola</h4>
+                        <p>Mengembangkan ekosistem digital untuk kemudahan layanan administrasi dan keterbukaan anggaran belanja organisasi.</p>
+                    </div>
+                    <div class="mission-item">
+                        <span class="mission-number">Misi 02</span>
+                        <h4>Advokasi Akademik Berbasis Data</h4>
+                        <p>Mengawal setiap hak mahasiswa di ranah fasilitas kampus, pendanaan, serta kebijakan akademik dengan riset mendalam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DYNAMIC KEGIATAN SECTION ================= -->
+    <section class="section-padding blog-section" id="kegiatan">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="serif">Hasil Kegiatan & Kabar BEM</h2>
+                <p>Ikuti rekam jejak program kerja, dokumentasi acara, dan transparansi pelaksanaan aksi yang telah kami lakukan.</p>
+            </div>
+            <div class="blog-grid" id="blog-container"></div>
+        </div>
+    </section>
+
+    <!-- ================= DYNAMIC BOARD OF DIRECTORS ================= -->
+    <section class="section-padding board-section" id="board">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="serif">Jajaran Pengurus Inti</h2>
+                <p>Nakhoda utama dibalik keselarasan kerja program-program unggulan Kabinet Sinergi Aksaranta.</p>
+            </div>
+
+            <div class="board-filter">
+                <button class="filter-btn active" data-filter="all">Semua Pengurus</button>
+                <button class="filter-btn" data-filter="pimpinan">Pimpinan Utama</button>
+                <button class="filter-btn" data-filter="sekretariat">Sekretariat & Keuangan</button>
+            </div>
+
+            <!-- Container Render Pengurus Dinamis -->
+            <div class="board-grid" id="board-container"></div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="section-padding contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <div>
+                        <h3 class="serif">Hubungi Kami</h3>
+                        <p>Ada aspirasi, kritik, atau pertanyaan terkait pengurusan kampus?</p>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <div>
+                                <h4>Alamat Surel</h4>
+                                <p>kontak@bemstmitidoremandiri.org</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 class="serif" style="margin-bottom: 30px; font-size: 1.8rem;">Kirim Aspirasi</h3>
+                    <form action="#" id="aspiration-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pesan / Pengaduan</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODAL 1: LOGIN ADMIN ================= -->
+    <div class="admin-modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h3 class="serif" style="margin-bottom: 20px;"><i class="fa-solid fa-shield-halved"></i> Autentikasi Admin</h3>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-username" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Password</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Ke Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: FORM POST KEGIATAN ================= -->
+    <div class="admin-modal" id="post-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeModal('post-modal')">&times;</span>
+            <h3 class="serif" style="margin-bottom: 20px;"><i class="fa-solid fa-pen-to-square"></i> Posting Hasil Kegiatan Baru</h3>
+            <form onsubmit="handleCreatePost(event)">
+                <div class="form-group">
+                    <label>Judul Kegiatan</label>
+                    <input type="text" id="post-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Kementerian Pelaksana</label>
+                    <input type="text" id="post-author" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Foto Dokumentasi (Upload File)</label>
+                    <div class="file-input-wrapper">
+                        <label class="file-input-label" for="post-image-file">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Pilih File Foto...
+                        </label>
+                        <input type="file" id="post-image-file" accept="image/*" style="display: none;" onchange="previewImage(this, 'post-preview')">
+                        <img id="post-preview" class="img-preview" alt="Preview">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Deskripsi / Hasil Kegiatan</label>
+                    <textarea id="post-content" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Publish Ke Website</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: FORM EDIT PENGURUS LACOLSUPPORT ================= -->
+    <div class="admin-modal" id="board-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('board-modal')">&times;</span>
+            <h3 class="serif" style="margin-bottom: 20px;"><i class="fa-solid fa-user-gear"></i> Perbarui Data Pengurus</h3>
+            <form onsubmit="handleSaveBoard(event)">
+                <input type="hidden" id="edit-board-id">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="edit-board-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Jabatan / Struktur</label>
+                    <input type="text" id="edit-board-role" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Asal Fakultas</label>
+                    <input type="text" id="edit-board-faculty" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Foto Pengurus (Upload File)</label>
+                    <div class="file-input-wrapper">
+                        <label class="file-input-label" for="edit-board-file">
+                            <i class="fa-solid fa-image"></i> Pilih File Foto Baru...
+                        </label>
+                        <input type="file" id="edit-board-file" accept="image/*" style="display: none;" onchange="previewImage(this, 'board-preview')">
+                        <img id="board-preview" class="img-preview" alt="Preview">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Simpan Perubahan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container" style="text-align: center; font-size: 0.85rem;">
+            <p>&copy; 2026 BEM STMIK Tidore Mandiri. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC SYSTEM ================= -->
+    <script>
+        // --- DATA DEFAULT KEGIATAN ---
+        const defaultPosts = [
+            {
+                id: 1,
+                title: "Rapat Koordinasi Lintas Ormawa STMIK Tidore Mandiri",
+                author: "Sekretariat Jenderal",
+                date: "24 Mei 2026",
+                content: "Pertemuan akbar menyatukan persepsi arah gerakan mahasiswa antar UKM dan Himpunan Fakultas.",
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // --- DATA DEFAULT JAJARAN PENGURUS ---
+        const defaultBoard = [
+            {
+                id: "presma",
+                name: "Ahmad Rizky Pratama",
+                role: "Ketua BEM",
+                faculty: "Fakultas Teknik",
+                category: "pimpinan",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: "wapresma",
+                name: "Sarah Clarissa",
+                role: "Wakil Ketua BEM",
+                faculty: "Fakultas Ekonomi & Bisnis",
+                category: "pimpinan",
+                image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: "sekjen",
+                name: "Muhammad Farhan",
+                role: "Sekretaris Jenderal",
+                faculty: "Fakultas Ilmu Komputer",
+                category: "sekretariat",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        let isAdminLoggedIn = false;
+        const ADMIN_USER = "adminbem";
+        const ADMIN_PASS = "kabinersinergi2026";
+        
+        // Tempat menyimpan base64 sementara pas upload file
+        let uploadedPostImgBase64 = "";
+        let uploadedBoardImgBase64 = "";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initData();
+            checkLoginStatus();
+            setupNavbarLogic();
+        });
+
+        // --- CORE DATA INITIALIZATION ---
+        function initData() {
+            if (!localStorage.getItem('bem_posts')) {
+                localStorage.setItem('bem_posts', JSON.stringify(defaultPosts));
+            }
+            if (!localStorage.getItem('bem_board')) {
+                localStorage.setItem('bem_board', JSON.stringify(defaultBoard));
+            }
+            renderPosts();
+            renderBoard();
+            setupFilterLogic();
+        }
+
+        // --- FITUR PREVIEW FOTO & CONVERT KE BASE64 ---
+        function previewImage(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(previewId);
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    
+                    // Simpan string base64 ke variabel global sesuai modulnya
+                    if(previewId === 'post-preview') {
+                        uploadedPostImgBase64 = e.target.result;
+                    } else if(previewId === 'board-preview') {
+                        uploadedBoardImgBase64 = e.target.result;
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- RENDER POST KEGIATAN ---
+        function renderPosts() {
+            const container = document.getElementById('blog-container');
+            const posts = JSON.parse(localStorage.getItem('bem_posts')) || [];
+            
+            if(posts.length === 0) {
+                container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Belum ada kegiatan.</p>`;
+                return;
+            }
+
+            container.innerHTML = posts.map(post => `
+                <div class="blog-card">
+                    <button class="btn-delete-post" onclick="deletePost(${post.id})" style="display: ${isAdminLoggedIn ? 'block' : 'none'}">
+                        <i class="fa-solid fa-trash"></i> Hapus
+                    </button>
+                    <img src="${post.image}" class="blog-img" alt="Dokumentasi">
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span><i class="fa-solid fa-user-tie"></i> ${post.author}</span>
+                            <span><i class="fa-solid fa-calendar-day"></i> ${post.date}</span>
+                        </div>
+                        <h4 class="blog-title">${post.title}</h4>
+                        <p class="blog-text">${post.content}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- RENDER BOARD PENGURUS ---
+        function renderBoard() {
+            const container = document.getElementById('board-container');
+            const board = JSON.parse(localStorage.getItem('bem_board')) || [];
+
+            container.innerHTML = board.map(member => `
+                <div class="board-card" data-category="${member.category}">
+                    <button class="btn-edit-board" onclick="openEditBoard('${member.id}')" style="display: ${isAdminLoggedIn ? 'block' : 'none'}">
+                        <i class="fa-solid fa-user-pen"></i> Edit Pengurus
+                    </button>
+                    <div class="board-img">
+                        <img src="${member.image}" alt="${member.name}">
+                    </div>
+                    <div class="board-info">
+                        <span class="board-role">${member.role}</span>
+                        <h4>${member.name}</h4>
+                        <p class="board-faculty">${member.faculty}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CMS EDIT BOARD ---
+        function openEditBoard(id) {
+            const board = JSON.parse(localStorage.getItem('bem_board')) || [];
+            const member = board.find(m => m.id === id);
+
+            if(member) {
+                document.getElementById('edit-board-id').value = member.id;
+                document.getElementById('edit-board-name').value = member.name;
+                document.getElementById('edit-board-role').value = member.role;
+                document.getElementById('edit-board-faculty').value = member.faculty;
+                
+                // Set default data lama pada preview
+                const preview = document.getElementById('board-preview');
+                preview.src = member.image;
+                preview.style.display = 'block';
+                uploadedBoardImgBase64 = member.image; // kalau tidak ganti foto, tetap pakai yang lama
+                
+                document.getElementById('edit-board-file').value = ""; // Reset input file picker
+                openModal('board-modal');
+            }
+        }
+
+        function handleSaveBoard(e) {
+            e.preventDefault();
+            if(!isAdminLoggedIn) return;
+
+            const id = document.getElementById('edit-board-id').value;
+            const board = JSON.parse(localStorage.getItem('bem_board')) || [];
+            
+            const index = board.findIndex(m => m.id === id);
+            if(index !== -1) {
+                board[index].name = document.getElementById('edit-board-name').value;
+                board[index].role = document.getElementById('edit-board-role').value;
+                board[index].faculty = document.getElementById('edit-board-faculty').value;
+                board[index].image = uploadedBoardImgBase64; // Menyimpan string base64 file baru
+
+                localStorage.setItem('bem_board', JSON.stringify(board));
+                renderBoard();
+                closeModal('board-modal');
+                alert("Data jajaran pengurus berhasil diperbarui!");
+            }
+        }
+
+        // --- AUTHENTICATION LOGIC ---
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('admin-username').value === ADMIN_USER && document.getElementById('admin-password').value === ADMIN_PASS) {
+                sessionStorage.setItem('is_bem_admin', 'true');
+                isAdminLoggedIn = true;
+                closeModal('login-modal');
+                applyAdminView(true);
+            } else {
+                alert("Kredensial Salah!");
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('is_bem_admin');
+            isAdminLoggedIn = false;
+            applyAdminView(false);
+        }
+
+        function checkLoginStatus() {
+            if (sessionStorage.getItem('is_bem_admin') === 'true') {
+                isAdminLoggedIn = true;
+                applyAdminView(true);
+            }
+        }
+
+        function applyAdminView(status) {
+            const adminPanel = document.getElementById('admin-panel');
+            const loginNavBtn = document.getElementById('login-nav-btn');
+            
+            if (status) {
+                document.body.classList.add('admin-mode');
+                adminPanel.style.display = 'flex';
+                loginNavBtn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i> Keluar`;
+                loginNavBtn.setAttribute('onclick', 'logoutAdmin()');
+            } else {
+                document.body.classList.remove('admin-mode');
+                adminPanel.style.display = 'none';
+                loginNavBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Admin`;
+                loginNavBtn.setAttribute('onclick', "openModal('login-modal')");
+            }
+            renderPosts();
+            renderBoard();
+        }
+
+        // --- POSTING KEGIATAN LOGIC ---
+        function handleCreatePost(e) {
+            e.preventDefault();
+            const posts = JSON.parse(localStorage.getItem('bem_posts')) || [];
+            
+            // Cek jika belum upload foto kegiatan, kasih placeholder default
+            const finalImage = uploadedPostImgBase64 || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80";
+
+            const newPost = {
+                id: Date.now(),
+                title: document.getElementById('post-title').value,
+                author: document.getElementById('post-author').value,
+                date: new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }),
+                content: document.getElementById('post-content').value,
+                image: finalImage
+            };
+            
+            posts.unshift(newPost);
+            localStorage.setItem('bem_posts', JSON.stringify(posts));
+            renderPosts();
+            closeModal('post-modal');
+            
+            // Reset form dan variabel image
+            e.target.reset();
+            document.getElementById('post-preview').style.display = 'none';
+            uploadedPostImgBase64 = "";
+        }
+
+        function deletePost(id) {
+            if (!confirm("Hapus kegiatan ini?")) return;
+            let posts = JSON.parse(localStorage.getItem('bem_posts')) || [];
+            posts = posts.filter(p => p.id !== id);
+            localStorage.setItem('bem_posts', JSON.stringify(posts));
+            renderPosts();
+        }
+
+        // --- BASIC UI CONTROL ---
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function setupNavbarLogic() {
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+            const hamburger = document.getElementById('hamburger-menu');
+            const navMenu = document.getElementById('nav-menu');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('is-active');
+                navMenu.classList.toggle('is-active');
+            });
+        }
+
+        function setupFilterLogic() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.replaceWith(btn.cloneNode(true));
+            });
+            
+            const newBtns = document.querySelectorAll('.filter-btn');
+            newBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filterValue = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.board-card').forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function handleFormSubmit(event) { event.preventDefault(); event.target.reset(); }
+    </script>
+</body>
+</html>
